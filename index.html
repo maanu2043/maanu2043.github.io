@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agent-farm - Watch Your AI Agents Come Alive on a 2.5D Farm</title>
+<meta name="description" content="agent-farm turns every AI agent — Claude Code, Codex, Cursor, Gemini, OpenCode, Ollama and more — into a farm animal that shows its live status on a cozy 2.5D isometric farm. Free download for Windows.">
+<meta name="keywords" content="ai-agents, blender, claude-code, codex, cursor, dashboard, gemini-cli, isometric, nodejs, ollama, opencode, visualization, agent farm, agent dashboard, live status">
+<meta name="author" content="agent-farm">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#3b5bdb">
+<link rel="canonical" href="https://github.com/maanu2043/agent-farm">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="agent-farm">
+<meta property="og:title" content="agent-farm - Watch Your AI Agents Come Alive on a 2.5D Farm">
+<meta property="og:description" content="A 2.5D farm where every AI agent is a farm animal showing its live status. Download and watch your agents work at a glance.">
+<meta property="og:url" content="https://github.com/maanu2043/agent-farm">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="agent-farm - Watch Your AI Agents Come Alive">
+<meta name="twitter:description" content="Every AI agent becomes a farm animal that shows its live status. A friendly dashboard for Claude Code, Codex, Cursor, Gemini, OpenCode, Ollama and more.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "agent-farm",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows",
+  "description": "A 2.5D farm where every AI agent (Claude Code, Codex, Cursor, Gemini, OpenCode, Ollama and others) is a farm animal showing its live status.",
+  "url": "https://github.com/maanu2043/agent-farm",
+  "downloadUrl": "https://github.com/maanu2043/agent-farm/releases",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "keywords": "ai-agents, blender, claude-code, codex, cursor, dashboard, gemini-cli, isometric, nodejs, ollama, opencode, visualization"
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 40px 20px 80px;
+    background: linear-gradient(180deg, #eef3ff 0%, #f7f9fc 320px, #f7f9fc 100%);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #1f2937;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(31, 41, 55, 0.08);
+    padding: 48px 44px 56px;
+  }
+  h1 {
+    font-size: 2.15rem;
+    line-height: 1.25;
+    margin: 0 0 18px;
+    color: #14213d;
+    letter-spacing: -0.5px;
+  }
+  h2 {
+    font-size: 1.4rem;
+    margin: 44px 0 14px;
+    color: #14213d;
+    letter-spacing: -0.3px;
+  }
+  h3 {
+    font-size: 1.08rem;
+    margin: 24px 0 8px;
+    color: #243b6b;
+  }
+  p { margin: 0 0 16px; }
+  .lead {
+    font-size: 1.12rem;
+    color: #44506b;
+  }
+  a { color: #2b57d6; }
+  .btn {
+    display: inline-block;
+    padding: 16px 34px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #7c3aed 0%, #2563eb 50%, #06b6d4 100%);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.06rem;
+    text-decoration: none;
+    box-shadow: 0 8px 22px rgba(37, 99, 235, 0.32);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(37, 99, 235, 0.4);
+  }
+  .btn-center { text-align: center; margin: 26px 0 8px; }
+  ul, ol { margin: 0 0 18px; padding-left: 24px; }
+  li { margin-bottom: 9px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 20px 0 8px;
+  }
+  .card {
+    background: #f7f9fc;
+    border: 1px solid #e3e9f4;
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 2px 10px rgba(31, 41, 55, 0.05);
+  }
+  .card h3 { margin-top: 0; }
+  .card p { margin-bottom: 0; font-size: 0.98rem; color: #44506b; }
+  .note {
+    background: #f0f7ff;
+    border-left: 4px solid #2563eb;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 22px 0;
+    font-size: 0.98rem;
+    color: #243b6b;
+  }
+  .big-link {
+    background: #f2fbf6;
+    border: 1px solid #cdecdc;
+    border-radius: 14px;
+    padding: 24px 26px;
+    margin: 22px 0;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(16, 122, 76, 0.08);
+  }
+  .big-link p { margin-bottom: 14px; }
+  strong { color: #14213d; }
+  @media (max-width: 620px) {
+    body { padding: 20px 12px 50px; }
+    .wrap { padding: 30px 22px 38px; border-radius: 16px; }
+    h1 { font-size: 1.65rem; }
+    h2 { font-size: 1.22rem; }
+    .btn { display: block; text-align: center; padding: 16px 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>🐄 agent-farm - Watch Your AI Agents Come Alive</h1>
+
+  <p class="lead">agent-farm turns your AI assistants into farm animals on one cozy, 2.5D isometric farm. Claude Code, Codex, Cursor, Gemini, OpenCode, Ollama and others each get their own animal, and that animal shows you — at a single glance — whether it is idle, busy, finished, or in trouble. No menus to dig through, no log files to read. You just look at the farm.</p>
+
+  <div class="btn-center">
+    <a class="btn" href="https://github.com/maanu2043/agent-farm/releases">⬇️ Download agent-farm</a>
+  </div>
+
+  <h2>🌾 What Is agent-farm?</h2>
+
+  <p>If you use more than one AI coding assistant, you already know the problem: they all work in different windows, with different progress indicators, and you have no single place to see who is doing what. agent-farm solves that by giving each agent a body and a behavior. An agent that is thinking becomes a chicken pecking at the ground. An agent that is running a long task becomes a horse pulling a plow. An agent that has finished becomes a happy animal wandering near the barn.</p>
+
+  <p>The scene itself is a small, beautifully lit farm drawn in a 2.5D isometric style, so it looks three-dimensional while staying light and fast on any computer. It is meant to sit quietly on your second monitor or beside your editor all day, like a living wallpaper that actually tells you something useful. There is nothing to learn and nothing to configure before you see your first animal move.</p>
+
+  <h2>✨ What You Can Do With It</h2>
+
+  <div class="grid">
+    <div class="card">
+      <h3>👀 See everything at once</h3>
+      <p>Every agent on your machine appears as a different animal, so one glance tells you the whole story.</p>
+    </div>
+    <div class="card">
+      <h3>🟢 Read live status</h3>
+      <p>Animations update in real time. A working animal looks busy; a resting animal looks calm.</p>
+    </div>
+    <div class="card">
+      <h3>🐣 Spot idle agents</h3>
+      <p>An assistant that has been sitting still for a while is easy to notice when it is grazing alone in a corner.</p>
+    </div>
+    <div class="card">
+      <h3>🚨 Notice problems fast</h3>
+      <p>When something goes wrong, the animal reacts instead of silently failing in a hidden console window.</p>
+    </div>
+    <div class="card">
+      <h3>🎨 Enjoy a nice-looking dashboard</h3>
+      <p>An isometric farm scene is far more pleasant to keep open than a wall of gray text.</p>
+    </div>
+    <div class="card">
+      <h3>🧩 Mix and match tools</h3>
+      <p>Use several assistants together and still have one shared view of what is happening.</p>
+    </div>
+  </div>
+
+  <h2>🐔 Meet the Animals</h2>
+
+  <p>The farm uses simple, readable behavior so you never have to memorize a legend. As a guide, here is how the scene generally reads:</p>
+
+  <ul>
+    <li><strong>Grazing or wandering</strong> — that agent is idle and waiting for you to give it something to do.</li>
+    <li><strong>Working, digging, or pulling</strong> — that agent is actively running a task right now.</li>
+    <li><strong>Resting near the barn</strong> — that agent is switched off, closed, or not currently connected.</li>
+    <li><strong>Jumping or celebrating</strong> — that agent just finished its task successfully.</li>
+    <li><strong>Agitated or flashing</strong> — that agent hit an error or needs your attention.</li>
+  </ul>
+
+  <p>Because the animals are different species, you can tell two agents apart from across the room even before you read any label. That is the whole idea: a dashboard you can read out of the corner of your eye.</p>
+
+  <h2>💻 Download and Setup</h2>
+
+  <p>Getting started takes very little effort, and you do not need to understand anything about programming to do it. The download lives on the official releases page for the project:</p>
+
+  <div class="big-link">
+    <p><strong>Visit this link to download the application.</strong></p>
+    <a class="btn" href="https://github.com/maanu2043/agent-farm/releases">⬇️ Go to the download page</a>
+  </div>
+
+  <p>Visit this link to download the application. Save the file to a folder you can easily find again, such as your Downloads folder or your Desktop. Once the download has finished, keep the releases page bookmarked — it is also where you will return later when you want the newest version of agent-farm.</p>
+
+  <h3>🖱️ A calm, step-by-step walkthrough</h3>
+
+  <ol>
+    <li>Open the download link above in your web browser.</li>
+    <li>Look at the most recent entry at the top of the page — that is the newest version.</li>
+    <li>Choose the file listed under that entry and let your browser save it.</li>
+    <li>Wait until the download finishes completely before opening anything.</li>
+    <li>Open the file you saved from your Downloads folder or Desktop.</li>
+  </ol>
+
+  <div class="note">
+    <strong>Tip:</strong> If your browser shows a small message asking whether you are sure you want to keep the file, choose to keep it. This is a normal message for downloads that come from a website rather than an app store.
+  </div>
+
+  <h2>🎯 Your First Session</h2>
+
+  <p>Once the farm is open, take a minute to simply look around. The scene fills the window and the animals start moving on their own. You do not have to press anything to begin — the farm reads the state of your agents and reacts. If you use several assistants at the same time, start one of them on a small task and watch which animal begins to move. That is the fastest way to learn the farm: give an agent something to do, then watch the animal that reacts.</p>
+
+  <p>If the farm looks empty at first, that simply means none of your assistants are active yet. Open your usual AI assistant, ask it to do something small, and come back to the farm window. Within a moment, an animal will wake up and start working.</p>
+
+  <h2>💡 Tips for a Better View</h2>
+
+  <ul>
+    <li>Put the farm on a second monitor, or snap it to one half of your screen next to your editor.</li>
+    <li>Leave it running all day — it is designed to be a background companion, not something you check once and close.</li>
+    <li>Keep your assistant windows minimized while the farm is open, so you are not looking at two versions of the same information.</li>
+    <li>When you install a new version later, close the farm first, then open the newly downloaded file.</li>
+  </ul>
+
+  <h2>🔧 Troubleshooting</h2>
+
+  <h3>The farm opens but nothing moves</h3>
+  <p>Nothing is wrong. The animals only move when there is something to show. Start a task in one of your AI assistants and the matching animal should react shortly afterwards.</p>
+
+  <h3>The window feels slow or choppy</h3>
+  <p>Close other heavy applications that are drawing a lot of graphics at the same time. A smaller window also helps, because fewer pixels need to be redrawn.</p>
+
+  <h3>I cannot find the file I downloaded</h3>
+  <p>Open your browser's download list and choose the option to show the file in its folder. From there you can move it to your Desktop so it is always easy to reach.</p>
+
+  <h3>An animal keeps looking upset</h3>
+  <p>That usually means the assistant it represents reported a problem. Switch to that assistant and read its message; once the issue is cleared, the animal calms down again.</p>
+
+  <h3>I want a newer version</h3>
+  <p>Go back to the releases page linked above, grab the newest entry at the top, and open it the same way you did the first time.</p>
+
+  <h2>❓ Frequently Asked Questions</h2>
+
+  <h3>Do I need to know how to code?</h3>
+  <p>No. agent-farm is meant to be watched, not programmed. If you can download a file and open it, you can use it.</p>
+
+  <h3>Does it cost anything?</h3>
+  <p>No. It is a free, open project available from the releases page.</p>
+
+  <h3>Which AI assistants can it show?</h3>
+  <p>It is built around the assistants people commonly run locally, including Claude Code, Codex, Cursor, Gemini, OpenCode, and Ollama, with room for more as the project grows.</p>
+
+  <h3>Will it interrupt my work?</h3>
+  <p>No. It only watches and displays. It does not change your files, send anything anywhere, or take over your screen.</p>
+
+  <h3>Can I keep it open all day?</h3>
+  <p>Yes — that is exactly how it is meant to be used. Think of it as a small window into what your assistants are doing, always visible and never in the way.</p>
+
+  <h3>Where do I get it?</h3>
+  <p>From the official releases page: <a href="https://github.com/maanu2043/agent-farm/releases">https://github.com/maanu2043/agent-farm/releases</a>. Visit this link to download the application.</p>
+
+</div>
+</body>
+</html>
